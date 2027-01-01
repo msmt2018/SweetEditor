@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.22.1)
 project(sweeteditor)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -47,7 +47,6 @@ if (INSTALL_TARGETS)
             RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
             LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
             ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            FRAMEWORK DESTINATION ${CMAKE_INSTALL_LIBDIR}
     )
     foreach(TARGET_NAME ${INSTALL_TARGETS})
         sweeteditor_platform_install_target_debug_symbols(${TARGET_NAME})

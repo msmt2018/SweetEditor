@@ -2,10 +2,10 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths: ["app/**", "sweeteditor/**", "gradle/**", "gradlew", "gradlew.bat", "*.gradle.kts", "gradle.properties", "src/**", "include/**", "cmake/**", "3dparty/**", "CMakeLists.txt", "platform/_res/**", ".github/workflows/android-apk.yml"]
+    paths: ["app/**", "sweeteditor/**", "gradle/**", "gradlew", "gradlew.bat", "*.gradle.kts", "gradle.properties", "src/**", "include/**", "cmake/**", "3dparty/**", "CMakeLists.txt", ".github/workflows/android-apk.yml"]
   pull_request:
     branches: [main]
-    paths: ["app/**", "sweeteditor/**", "gradle/**", "gradlew", "gradlew.bat", "*.gradle.kts", "gradle.properties", "src/**", "include/**", "cmake/**", "3dparty/**", "CMakeLists.txt", "platform/_res/**", ".github/workflows/android-apk.yml"]
+    paths: ["app/**", "sweeteditor/**", "gradle/**", "gradlew", "gradlew.bat", "*.gradle.kts", "gradle.properties", "src/**", "include/**", "cmake/**", "3dparty/**", "CMakeLists.txt", ".github/workflows/android-apk.yml"]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:
