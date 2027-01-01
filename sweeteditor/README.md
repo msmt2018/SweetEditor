@@ -1,13 +1,15 @@
-# SweetEditor for Android
+# SweetEditor Android Library
 
-SweetEditor for Android provides a native Android code editor view backed by the shared SweetEditor C++ core and a Java/JNI bridge.
+SweetEditor provides a native Android code editor View backed by the repository's C++17 editing engine and Java/JNI bridge.
 
 ## Installation
 
-```gradle
+Published artifacts are available from Maven Central:
+
+```kotlin
 repositories {
-    mavenCentral()
     google()
+    mavenCentral()
 }
 
 dependencies {
@@ -17,22 +19,23 @@ dependencies {
 
 ## Requirements
 
-- Android API 21 or newer
-- `compileSdk 34`
-- NDK `28.2.13676358` when building from source
-- `arm64-v8a` or `x86_64`
+- Android API 21 or newer.
+- `compileSdk 34`.
+- JDK 21 for repository builds.
+- Android NDK `28.2.13676358` and CMake `3.22.1` when building from source.
+- Native ABIs: `arm64-v8a` and `x86_64`.
 
 ## Features
 
-- Native text editing, layout, selection, scrolling, folding, and undo/redo
-- Syntax and semantic spans, diagnostics, inlay hints, phantom text, and gutter icons
-- Completion, snippets, linked editing, search/replace, and provider extensions
-- Android IME, clipboard, gestures, selection handles, and popup integration
-- Runtime settings for wrapping, whitespace, line breaks, gutter behavior, and read-only mode
+- Native text editing, layout, selection, scrolling, folding, and undo/redo.
+- Syntax and semantic spans, diagnostics, inlay hints, phantom text, and gutter icons.
+- Completion, snippets, linked editing, search/replace, and provider extensions.
+- Android IME, clipboard, gestures, selection handles, and popup integration.
+- Runtime settings for wrapping, whitespace, line breaks, gutter behavior, and read-only mode.
 
-## Quick Start
+## Quick start
 
-Add the editor to a layout:
+Add the editor to an Android layout:
 
 ```xml
 <com.qiplat.sweeteditor.SweetEditor
@@ -53,21 +56,23 @@ editor.applyTheme(EditorTheme.dark());
 editor.loadDocument(new Document("Hello, SweetEditor!"));
 ```
 
-Creating `SweetEditor` initializes `EditorCore`, which loads the native library automatically. The standalone `Document` constructors call JNI directly and do not load the library themselves; if a `Document` is created before any `SweetEditor` or `EditorCore` instance, call `System.loadLibrary("sweeteditor")` first.
+Creating `SweetEditor` initializes `EditorCore`, which loads the native library automatically. Standalone `Document` constructors call JNI directly and do not load the library themselves; if a `Document` is created before any `SweetEditor` or `EditorCore` instance, call `System.loadLibrary("sweeteditor")` first.
 
-## Build and Demo
+## Build from source
+
+Open the repository root in Android Studio, or run from the repository root:
 
 ```powershell
-cd platform/Android
 .\gradlew.bat :sweeteditor:assembleRelease
 .\gradlew.bat :app:assembleDebug
 ```
 
-The Gradle library build includes the JNI bridge. The repository release scripts build separate no-JNI native libraries for cross-platform FFI consumers.
+The library build compiles the Android JNI bridge and packages both supported Android ABIs. The standalone release scripts also build Android-only native libraries into `prebuilt/android/`.
 
 ## Links
 
-- [Android API reference](https://github.com/FinalScave/SweetEditor/blob/main/docs/en/api-platform-android.md)
+- [Android API reference](../docs/en/api-platform-android.md)
+- [Architecture](../docs/en/architecture.md)
 - [Changelog](CHANGELOG.md)
-- [Repository](https://github.com/FinalScave/SweetEditor)
-- [MIT License](../../../LICENSE)
+- [Repository](https://github.com/msmt2018/SweetEditor)
+- [MIT License](../LICENSE)
