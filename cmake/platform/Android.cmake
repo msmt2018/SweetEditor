@@ -4,11 +4,11 @@ function(sweeteditor_platform_configure)
     set(_sweeteditor_platform_files)
     if (SWEETEDITOR_BUILD_ANDROID_JNI)
         file(GLOB_RECURSE _sweeteditor_platform_files
-                ${SWEETEDITOR_PROJECT_DIR}/platform/Android/sweeteditor/src/main/cpp/*.*)
+                ${SWEETEDITOR_PROJECT_DIR}/sweeteditor/src/main/cpp/*.*)
     endif ()
     set(SWEETEDITOR_PLATFORM_SOURCE_FILES ${_sweeteditor_platform_files} PARENT_SCOPE)
     set(SWEETEDITOR_PLATFORM_INCLUDE_DIRS
-            ${SWEETEDITOR_PROJECT_DIR}/platform/Android/sweeteditor/src/main/cpp
+            ${SWEETEDITOR_PROJECT_DIR}/sweeteditor/src/main/cpp
             PARENT_SCOPE)
     set(SWEETEDITOR_PLATFORM_COMPILE_DEFINITIONS ANDROID PARENT_SCOPE)
 
