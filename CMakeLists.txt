@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.22.1)
 project(sweeteditor)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -6,22 +6,14 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 
-if (PROJECT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
-    set(SWEETEDITOR_DEFAULT_BUILD_TESTS ON)
-    set(SWEETEDITOR_DEFAULT_BUILD_WASM_MODULES ON)
-else ()
-    set(SWEETEDITOR_DEFAULT_BUILD_TESTS OFF)
-    set(SWEETEDITOR_DEFAULT_BUILD_WASM_MODULES OFF)
+if (NOT ANDROID)
+    message(FATAL_ERROR "SweetEditor is an Android NDK project. Configure it through the Android Gradle Plugin and Android NDK toolchain.")
 endif ()
 
-option(SWEETEDITOR_BUILD_TESTS "Build SweetEditor tests" ${SWEETEDITOR_DEFAULT_BUILD_TESTS})
+option(SWEETEDITOR_BUILD_TESTS "Build native tests (not supported by the Android adapter)" OFF)
 option(SWEETEDITOR_BUILD_SHARED "Build SweetEditor dynamic library" ON)
-option(SWEETEDITOR_BUILD_STATIC "Build SweetEditor static library" ON)
-option(SWEETEDITOR_BUILD_WASM_C_ABI "Build SweetEditor WebAssembly C ABI module" ${SWEETEDITOR_DEFAULT_BUILD_WASM_MODULES})
-option(SWEETEDITOR_BUILD_WASM_EMBIND "Build SweetEditor WebAssembly embind module" ${SWEETEDITOR_DEFAULT_BUILD_WASM_MODULES})
+option(SWEETEDITOR_BUILD_STATIC "Build SweetEditor static library" OFF)
 option(SWEETEDITOR_BUILD_ANDROID_JNI "Build Android Java/JNI bridge" ON)
-option(SWEETEDITOR_BUILD_APPLE_FRAMEWORK "Build SweetEditor Apple framework" OFF)
-option(SWEETEDITOR_APPLE_STATIC_FRAMEWORK "Build Apple framework target with a static Mach-O binary" OFF)
 set(SWEETEDITOR_SEARCH_IMPL "std" CACHE STRING "Search implementation: std, oniguruma")
 set_property(CACHE SWEETEDITOR_SEARCH_IMPL PROPERTY STRINGS std oniguruma)
 
@@ -55,7 +47,6 @@ if (INSTALL_TARGETS)
             RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
             LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
             ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            FRAMEWORK DESTINATION ${CMAKE_INSTALL_LIBDIR}
     )
     foreach(TARGET_NAME ${INSTALL_TARGETS})
         sweeteditor_platform_install_target_debug_symbols(${TARGET_NAME})
