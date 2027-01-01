@@ -24,7 +24,6 @@ android {
     configurations.configureEach { exclude(group = "org.jetbrains", module = "annotations"); exclude(group = "com.intellij", module = "annotations") }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
     buildFeatures { buildConfig = true }
-    sourceSets { getByName("main") { assets.srcDirs("../platform/_res") } }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 dependencies {
