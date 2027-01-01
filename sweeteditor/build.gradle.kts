@@ -1,4 +1,8 @@
-plugins { alias(libs.plugins.android.library) }
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.maven.publisher)
+    signing
+}
 group = "com.qiplat"
 version = "1.0.0-rc1"
 description = "Android code editor library"
@@ -26,4 +30,40 @@ android {
 dependencies {
     implementation(libs.gson); implementation(libs.annotation); implementation(libs.recyclerview)
     testImplementation(libs.junit); androidTestImplementation(libs.ext.junit); androidTestImplementation(libs.espresso.core)
+}
+
+val mavenCentralUsername = providers.gradleProperty("mavenCentralUsername")
+val mavenCentralPassword = providers.gradleProperty("mavenCentralPassword")
+
+signing {
+    useGpgCmd()
+}
+
+centralPortal {
+    username = mavenCentralUsername.orNull
+    password = mavenCentralPassword.orNull
+    name = "sweeteditor"
+
+    pom {
+        url = "https://github.com/FinalScave/SweetEditor"
+        licenses {
+            license {
+                name = "MIT"
+                url = "https://opensource.org/licenses/MIT"
+            }
+        }
+        developers {
+            developer {
+                name = "Scave"
+                email = "iscave@163.com"
+                organization = "Mobile IPE"
+                organizationUrl = "https://github.com/mobile-ipe"
+            }
+        }
+        scm {
+            connection = "scm:git:https://github.com/FinalScave/SweetEditor.git"
+            developerConnection = "scm:git:https://github.com/FinalScave/SweetEditor"
+            url = "https://github.com/FinalScave/SweetEditor"
+        }
+    }
 }
