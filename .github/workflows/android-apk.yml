@@ -51,3 +51,4 @@ jobs:
           retention-days: 14
 
 # Root Android Gradle project verification.
+# Android-only workflow: root Gradle project and NDK ABIs.
